@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-newspaper"></i> Latest News Dashboard</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search news and videos...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </header>
+
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="general">General</button>
+            <button class="tab-btn" data-category="technology">Technology</button>
+            <button class="tab-btn" data-category="business">Business</button>
+            <button class="tab-btn" data-category="sports">Sports</button>
+            <button class="tab-btn" data-category="health">Health</button>
+        </div>
+
+        <div class="content">
+            <div class="news-section">
+                <h2><i class="fas fa-newspaper"></i> Latest News</h2>
+                <div id="newsContainer" class="news-grid">
+                    <div class="loading">Loading news...</div>
+                </div>
+            </div>
+
+            <div class="videos-section">
+                <h2><i class="fab fa-youtube"></i> Latest Videos</h2>
+                <div id="videosContainer" class="videos-grid">
+                    <div class="loading">Loading videos...</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="searchResults" class="search-results" style="display: none;">
+            <h2>Search Results</h2>
+            <div id="searchNewsContainer" class="news-grid"></div>
+            <div id="searchVideosContainer" class="videos-grid"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html> 
